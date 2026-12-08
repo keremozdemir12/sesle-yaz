@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yazma, konuş: sesle prompt</title>
+<meta name="description" content="Telefonda ve bilgisayarda sesle yazmayı açmanın yolu ve konuşarak verebileceğin 3 hazır istek.">
+<meta property="og:title" content="Yazma, konuş: sesle prompt">
+<meta property="og:description" content="Telefonda ve bilgisayarda sesle yazmayı açmanın yolu ve konuşarak verebileceğin 3 hazır istek. Kerem Özdemir">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://keremozdemir12.github.io/sesle-yaz/">
+<meta name="theme-color" content="#F2E8D5">
+<meta name="color-scheme" content="light">
+<style>
+@font-face { font-family: "Young Serif"; src: url("YoungSerif.ttf") format("truetype"); font-display: swap; }
+:root {
+  --bg: #F2E8D5; --card: #FBF6EC; --fg: #14213D; --soft: rgba(20,33,61,.68); --faint: rgba(20,33,61,.12);
+  --red: #C8102E; --navy: #14213D; --cream: #F2E8D5;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { background: var(--bg); color: var(--fg); font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+       -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
+.wrap { max-width: 560px; margin: 0 auto; padding: 0 16px calc(48px + env(safe-area-inset-bottom)); }
+h1, h2, .serif { font-family: "Young Serif", Georgia, serif; font-weight: 400; font-feature-settings: "lnum" 1; }
+header { padding: 44px 0 26px; }
+.kicker { font-family: "Young Serif", serif; color: var(--red); font-size: 16px; letter-spacing: .02em; }
+h1 { font-size: clamp(36px, 10vw, 52px); line-height: 1.04; letter-spacing: -.02em; margin: 8px 0 14px; }
+header p { color: var(--soft); font-size: 17px; }
+.tool { background: var(--card); border: 1px solid var(--faint); border-radius: 20px; padding: 20px 18px 18px; margin-top: 12px; }
+.tool .n { font-family: "Young Serif", serif; color: var(--red); font-size: 15px; }
+h2 { font-size: 26px; line-height: 1.15; letter-spacing: -.01em; margin: 2px 0 2px; }
+.tool .alt { font-size: 14px; color: var(--soft); }
+.tool p { margin: 10px 0 0; }
+.try { margin-top: 12px; padding: 12px 14px; border-radius: 14px; background: var(--bg); font-size: 15.5px; }
+.try b { font-weight: 650; display: block; font-size: 13px; letter-spacing: .03em; color: var(--soft); margin-bottom: 2px; }
+.where { margin-top: 10px; font-size: 14px; color: var(--soft); }
+.btns { display: flex; gap: 8px; margin-top: 14px; }
+.btn { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 18px; border-radius: 14px;
+       background: var(--navy); color: var(--cream); font: 600 16.5px/1.2 -apple-system, BlinkMacSystemFont, sans-serif;
+       text-decoration: none; border: 0; cursor: pointer; transition: transform 100ms ease-out, opacity 100ms ease-out; }
+.btn.ghost { flex: 0 0 auto; background: transparent; color: var(--navy); border: 1.5px solid var(--faint); }
+.btn:active { transform: scale(.97); opacity: .9; }
+.btn:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+footer { margin-top: 28px; padding: 22px 18px; border-radius: 20px; background: var(--navy); color: var(--cream); }
+footer .serif { font-size: 23px; line-height: 1.2; }
+footer p { color: rgba(242,232,213,.78); font-size: 15.5px; margin-top: 8px; }
+footer .btns { margin-top: 16px; flex-wrap: wrap; }
+footer .btn { background: var(--cream); color: var(--navy); }
+footer .btn.ghost { background: transparent; color: var(--cream); border-color: rgba(242,232,213,.3); }
+footer .ig { color: var(--cream); text-decoration: none; border-bottom: 1px solid #E0324B; }
+.toast { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); transform: translate(-50%, 12px); opacity: 0;
+         background: var(--navy); color: var(--cream); padding: 10px 16px; border-radius: 999px; font-size: 15px; pointer-events: none;
+         transition: opacity 180ms ease, transform 180ms ease; }
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+@media (prefers-reduced-motion: reduce) {
+  .btn, .toast { transition: opacity 150ms ease; }
+  .btn:active { transform: none; }
+  .toast, .toast.on { transform: translate(-50%, 0); }
+}
+.back-guide { display:inline-flex; align-items:center; gap:.45em; min-height:44px; margin:0 0 .45em; color:inherit; font:600 .95rem/1.25 system-ui,sans-serif; text-decoration:underline; text-underline-offset:.22em; }
+.back-guide:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+header:has(.back-guide) { padding-top:12px; }
+footer .back-guide { margin:.4em 0 0; color:inherit; }
+.code { margin-top: 12px; padding: 12px 14px; border-radius: 14px; background: var(--navy); color: var(--cream); font: 14.5px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; overflow-x: auto; white-space: pre; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="back-guide" href="/#rehber-sesle-yaz"><span aria-hidden="true">←</span> Rehberlere dön</a>
+    <div class="kicker">Videodaki yöntem</div>
+    <h1>Yazma, konuş</h1>
+    <p>Yapay zekâya uzun bir şey anlatacaksam yazmıyorum, söylüyorum. Yazarken insan ayrıntıyı atıyor; konuşurken aklındakinin hepsini döküyorsun. Aşağıda sesle yazmayı nasıl açacağını ve konuşarak verebileceğin üç hazır isteği bıraktım.</p>
+  </header>
+  <section class="tool">
+    <div class="n">1</div>
+    <h2>iPhone</h2>
+    <div class="alt">Klavyedeki mikrofon</div>
+    <p>Ayarlar &gt; Genel &gt; Klavye &gt; Dikte'yi Etkinleştir. Sonra yazı yazdığın her yerde klavyedeki mikrofona bas ve konuş.</p>
+    <div class="where">ChatGPT, Claude ve Gemini uygulamalarında yazı alanının yanındaki mikrofon da aynı işi yapıyor.</div>
+  </section>
+  <section class="tool">
+    <div class="n">2</div>
+    <h2>Android</h2>
+    <div class="alt">Gboard</div>
+    <p>Gboard klavyesindeki mikrofona bas ve konuş. Mikrofon görünmüyorsa Gboard ayarlarından sesle yazmayı aç.</p>
+  </section>
+  <section class="tool">
+    <div class="n">3</div>
+    <h2>Mac</h2>
+    <div class="alt">Dikte</div>
+    <p>Sistem Ayarları &gt; Klavye &gt; Dikte'yi aç. Kısayolu aynı ekranda yazıyor, istersen değiştir. İmleç nerede duruyorsa konuştuğun oraya yazılıyor.</p>
+  </section>
+  <section class="tool">
+    <div class="n">4</div>
+    <h2>Windows</h2>
+    <div class="alt">Sesle yazma</div>
+    <p>Yazı alanına tıkla, Windows tuşu + H'ye bas ve konuş.</p>
+  </section>
+  <header style="padding:30px 0 6px"><div class="kicker">Konuşarak vereceğin 3 istek</div><p>Aklındakini dağınık da olsa anlat, sonuna bunlardan birini ekle.</p></header>
+  <section class="tool">
+    <div class="n">A</div>
+    <h2>Önce plan</h2>
+    <div class="alt">Videoda söylediğim</div>
+    <p>Uzun bir işi anlattıktan sonra:</p>
+    <div class="code" style="white-space:pre-wrap">Önce bunu net bir plana çevir. Ben onaylamadan başlama.</div>
+    <div class="btns"><button class="btn" type="button" data-copy="Önce bunu net bir plana çevir. Ben onaylamadan başlama.">Kopyala</button></div>
+  </section>
+  <section class="tool">
+    <div class="n">B</div>
+    <h2>Önce toparla</h2>
+    <div class="alt">Çok dağınık anlattıysan</div>
+    <div class="code" style="white-space:pre-wrap">Dağınık anlattım. Önce toparla, anladığını maddeler halinde bana geri söyle ve eksik gördüğün yeri sor.</div>
+    <div class="btns"><button class="btn" type="button" data-copy="Dağınık anlattım. Önce toparla, anladığını maddeler halinde bana geri söyle ve eksik gördüğün yeri sor.">Kopyala</button></div>
+  </section>
+  <section class="tool">
+    <div class="n">C</div>
+    <h2>Seçenek iste</h2>
+    <div class="alt">Karar veremiyorsan</div>
+    <div class="code" style="white-space:pre-wrap">Bana üç seçenek sun. Her birinin artısını ve eksisini tek cümleyle yaz, sonra hangisini seçeceğini söyle.</div>
+    <div class="btns"><button class="btn" type="button" data-copy="Bana üç seçenek sun. Her birinin artısını ve eksisini tek cümleyle yaz, sonra hangisini seçeceğini söyle.">Kopyala</button></div>
+    <div class="try"><b>İLK DENEME</b>Bu akşam yapacağın bir işi 30 saniye boyunca sesle anlat, sonuna A isteğini ekle.</div>
+  </section>
+
+  <footer>
+    <div class="serif">İşine yarayacak birine gönder.</div>
+    <p>Yapay zekânın suyunu sıkıyoruz: her gün bir araç, bir ayar ya da bir kısa yol paylaşıyorum. Takipte kal: <a class="ig" href="https://www.instagram.com/itskeremozdemir/">@itskeremozdemir</a></p>
+    <div class="btns">
+      <button class="btn" type="button" id="share">Bu sayfayı gönder</button>
+      <a class="btn ghost" href="https://www.instagram.com/itskeremozdemir/">Instagram</a>
+    </div>
+  <a class="back-guide" href="/#rehber-sesle-yaz"><span aria-hidden="true">←</span> Rehberlere dön</a>
+</footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const toast = document.getElementById('toast');
+let t;
+function say(msg) { toast.textContent = msg; toast.classList.add('on'); clearTimeout(t); t = setTimeout(() => toast.classList.remove('on'), 1800); }
+async function copy(text) {
+  try { await navigator.clipboard.writeText(text); say(text.startsWith('http') ? 'Link kopyalandı' : 'Kopyalandı'); }
+  catch (e) { prompt('Kopyala:', text); }
+}
+document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', () => copy(b.dataset.copy)));
+document.getElementById('share').addEventListener('click', async () => {
+  const url = 'https://keremozdemir12.github.io/sesle-yaz/';
+  if (navigator.share) {
+    try { await navigator.share({ title: "Yazma, konuş: sesle prompt", url }); } catch (e) {}
+  } else { copy(url); }
+});
+</script>
+</body>
+</html>
